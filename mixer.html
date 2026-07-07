@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Mixer</title>
+  <style>
+    body { text-align: center; padding-top: 40px; font-family: Arial, sans-serif; transition: background-color 0.2s; }
+    #preview { width: 160px; height: 160px; margin: 16px auto; border: 2px solid #333; background-color: rgb(255,255,255); }
+    #hexDisplay { font-size: 22px; font-family: monospace; }
+    .sliderRow { margin: 6px auto; max-width: 320px; display: flex; align-items: center; gap: 10px; }
+    .sliderRow label { width: 50px; text-align: right; }
+    .sliderRow input[type="range"] { flex: 1; }
+    .sliderRow output { width: 40px; }
+    #hexInput { width: 120px; font-family: monospace; padding: 4px; }
+    #history { list-style: none; padding: 0; display: flex; gap: 6px; justify-content: center; margin-top: 16px; }
+    #history li { width: 32px; height: 32px; border: 1px solid #333; cursor: pointer; }
+    button { padding: 8px 16px; font-size: 15px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Color Mixer</h1>
+  <p>Current color: <span id="hexDisplay">#FFFFFF</span></p>
+
+  <div id="preview"></div>
+
+  <!-- three sliders, one per channel -->
+  <div class="sliderRow">
+    <label for="redSlider">Red</label>
+    <input type="range" id="redSlider" min="0" max="255" value="255">
+    <output id="redOut">255</output>
+  </div>
+  <div class="sliderRow">
+    <label for="greenSlider">Green</label>
+    <input type="range" id="greenSlider" min="0" max="255" value="255">
+    <output id="greenOut">255</output>
+  </div>
+  <div class="sliderRow">
+    <label for="blueSlider">Blue</label>
+    <input type="range" id="blueSlider" min="0" max="255" value="255">
+    <output id="blueOut">255</output>
+  </div>
+
+  <!-- type a hex code in here instead -->
+  <p>
+    <input type="text" id="hexInput" placeholder="#aabbcc" maxlength="7">
+    <button id="applyHexBtn">Apply Hex</button>
+    <button id="randomBtn">Random</button>
+  </p>
+
+  <p>Recently applied (click to reapply):</p>
+  <ul id="history"></ul>
+
+  <script src="mixer.js"></script>
+</body>
+</html>

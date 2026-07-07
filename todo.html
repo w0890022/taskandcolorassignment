@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <style>
+    /* feel free to add your own styling, this is just enough to see whats going on */
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; background-color: rgb(84, 122, 236); }
+    h1 { margin-bottom: 4px; }
+    #taskCount { color: #81d5e6; margin-top: 0; }
+    .controls { margin: 12px 0; }
+    #taskList { list-style: none; padding: 0; }
+    #taskList li { display: flex; align-items: center; gap: 8px; padding: 6px; border-bottom: 1px solid #ddd; }
+    .completed .taskText { text-decoration: line-through; color: #888; }
+    .filterBtn.active { font-weight: bold; }
+    .priority-high { border-left: 4px solid #c0392b; }
+    .priority-normal { border-left: 4px solid #bbb; }
+  </style>
+</head>
+<body>
+  <h1>Task Manager</h1>
+  <p id="taskCount">0 tasks remaining</p>
+
+
+  <form id="taskForm">
+    <input type="text" id="taskInput" placeholder="Enter task" autocomplete="off">
+    <select id="prioritySelect">
+      <option value="normal">Normal</option>
+      <option value="high">High</option>
+    </select>
+    <button type="submit" id="addTaskBtn">Add Task</button>
+  </form>
+
+  <div class="controls">
+    <button class="filterBtn active" data-filter="all">All</button>
+    <button class="filterBtn" data-filter="active">Active</button>
+    <button class="filterBtn" data-filter="completed">Completed</button>
+    <button id="clearCompletedBtn">Clear Completed</button>
+  </div>
+
+  <ul id="taskList">
+    <!-- Tasks will be dynamically added here. Do not hardcode any li elements -->
+  </ul>
+
+  <script src="todo.js"></script>
+</body>
+</html>
